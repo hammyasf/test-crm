@@ -83,12 +83,6 @@ Start the backend development server:
 In both the client and server directories, create a .env file in the root directory.
 Define the necessary environment variables for both the frontend and backend. Samples can be found in .env.example file
 
-4. **Start the Development Server**:
-   - After installing dependencies and configuring environment variables, start the development server:
-     ```bash
-     npm start
-     ```
-   - The application will be accessible at `http://localhost:3000` in your web browser.
 
 ## Usage
 
