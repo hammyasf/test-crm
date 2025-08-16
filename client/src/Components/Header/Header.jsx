@@ -118,6 +118,7 @@ const Header = () => {
 
   ////////////////////////////////////// STATES ///////////////////////////////////////////
   const [date, setDate] = useState(new Date());
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const [state, setState] = useState({ right: false });
   const [open, setOpen] = useState(true);
   const [selectedItem, setSelectedItem] = useState(1);
@@ -273,7 +274,7 @@ const Header = () => {
           </IconButton>
 
           <Typography className="text-red-400" variant="h6">
-            <TimerOutlined className="mb-1" /> {date.toLocaleTimeString()}
+            <TimerOutlined className="mb-1" /> {date.toLocaleTimeString()} <span className="ml-2 text-sm text-gray-500">({timeZone})</span>
           </Typography>
 
           <Tooltip title="Timer" arrow placement="bottom">

@@ -105,6 +105,7 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
 
   /////////////////////////////////////////// STATES ////////////////////////////////////////////////
   const [date, setDate] = useState(new Date());
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const [openPasswordChange, setOpenPasswordChange] = useState(false);
 
   /////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
@@ -143,11 +144,11 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
               )}`}>
               <PiList className="text-[25px]" />
             </IconButton>
-            <div>
-              <p className="text-sky-400 text-xl gap-1 flex items-center">
-                <PiTimerLight className="text-[25px]" /> {date.toLocaleTimeString()}
-              </p>
-            </div>
+              <div>
+                <p className="text-sky-400 text-xl gap-1 flex items-center">
+                  <PiTimerLight className="text-[25px]" /> {date.toLocaleTimeString()} <span className="ml-2 text-sm text-gray-500">({timeZone})</span>
+                </p>
+              </div>
           </div>
 
           {/* right section */}
